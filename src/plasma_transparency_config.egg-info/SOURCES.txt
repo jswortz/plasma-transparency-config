@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/plasma_transparency_config/__init__.py
+src/plasma_transparency_config/app.py
+src/plasma_transparency_config/firefox.py
+src/plasma_transparency_config/plasma.py
+src/plasma_transparency_config.egg-info/PKG-INFO
+src/plasma_transparency_config.egg-info/SOURCES.txt
+src/plasma_transparency_config.egg-info/dependency_links.txt
+src/plasma_transparency_config.egg-info/entry_points.txt
+src/plasma_transparency_config.egg-info/requires.txt
+src/plasma_transparency_config.egg-info/top_level.txt

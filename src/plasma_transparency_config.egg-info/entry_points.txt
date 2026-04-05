@@ -1,0 +1,5 @@
+[console_scripts]
+plasma-transparency-config = plasma_transparency_config.app:main
+
+[gui_scripts]
+plasma-transparency-config-gui = plasma_transparency_config.app:main

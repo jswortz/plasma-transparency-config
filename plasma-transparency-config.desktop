@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Plasma Transparency Config
+Comment=Configure transparency for Firefox and KDE widgets
+Exec=plasma-transparency-config
+Icon=preferences-desktop-theme
+Type=Application
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=transparency;opacity;blur;firefox;plasma;widgets;theme;
+StartupNotify=true
+X-KDE-SubstituteUID=false
