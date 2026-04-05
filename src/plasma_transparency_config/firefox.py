@@ -7,10 +7,24 @@ import glob
 
 
 def find_firefox_profile() -> Optional[Path]:
-    """Find the default Firefox profile directory."""
-    mozilla_dir = Path.home() / ".mozilla" / "firefox"
-    profiles = list(mozilla_dir.glob("*.default*"))
-    return profiles[0] if profiles else None
+    """Find the default Firefox profile directory (native or Flatpak)."""
+    # Check locations in order of preference
+    locations = [
+        Path.home() / ".mozilla" / "firefox",  # Native
+        Path.home() / ".var/app/org.mozilla.firefox/.mozilla/firefox",  # Flatpak
+        Path.home() / ".var/app/org.mozilla.Firefox/.mozilla/firefox",  # Flatpak alt
+    ]
+
+    for mozilla_dir in locations:
+        if mozilla_dir.exists():
+            # Prefer .default-release over .default
+            profiles = list(mozilla_dir.glob("*.default-release"))
+            if not profiles:
+                profiles = list(mozilla_dir.glob("*.default*"))
+            if profiles:
+                return profiles[0]
+
+    return None
 
 
 def ensure_chrome_dir(profile_path: Path) -> Path:
